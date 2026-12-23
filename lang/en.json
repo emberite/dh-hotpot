@@ -254,9 +254,14 @@
         "Name": "Beast Feast equipment",
         "Hint": "The compendium browser starts filtered to Beast Feast items (clear the Campaign Frame filter to see everything), and character creation suggests Beast Feast starting gear instead of the standard class gear."
       },
-      "HideRestButtons": {
-        "Name": "Hide rest buttons on character and party sheets",
-        "Hint": "In Beast Feast, the party makes a feast instead of using rest downtime moves. Hides the short and long rest buttons on character sheets and the party sheet."
+      "RestCooking": {
+        "Name": "Cooking and rests",
+        "Hint": "How the feast fits into rests. As a downtime move, Make a Feast is offered in the rest dialog, and taking downtime with it selected opens the kitchen. Replacing rests follows the Beast Feast frame, where the party makes a feast instead of using rest downtime moves: the short and long rest buttons are hidden on character sheets and the party sheet.",
+        "off": "Rests unchanged",
+        "short": "Downtime move on short rests",
+        "long": "Downtime move on long rests",
+        "both": "Downtime move on short and long rests",
+        "replace": "Replace rests with Make a Feast (hide rest buttons)"
       }
     },
     "Gear": {
@@ -267,6 +272,10 @@
       "Rating": "Meal rating",
       "Recorded": "Recorded in the party cookbook",
       "CookedBy": "cooked by {name}"
+    },
+    "Downtime": {
+      "Name": "Make a Feast",
+      "Description": "Gather the party's ingredients and cook a meal together. When you take downtime, the Hotpot kitchen opens so you can start the feast."
     }
   }
 }

@@ -6,6 +6,7 @@ import { listen, registerRelay } from './relay.mjs';
 import { registerFrameGear } from './frame-gear.mjs';
 import { registerChatStyling } from './chat.mjs';
 import { liftHotpotFolder, placeLarder } from './larder.mjs';
+import { REST_COOKING, applyRestMode, migrateRestSetting, registerDowntime } from './downtime.mjs';
 
 let kitchen = null;
 let forge = null;
@@ -62,14 +63,15 @@ Hooks.once('init', () => {
         type: Boolean,
         default: true
     });
-    game.settings.register(MODULE_ID, 'hideRestButtons', {
-        name: 'DHHOTPOT.Settings.HideRestButtons.Name',
-        hint: 'DHHOTPOT.Settings.HideRestButtons.Hint',
+    game.settings.register(MODULE_ID, 'restCooking', {
+        name: 'DHHOTPOT.Settings.RestCooking.Name',
+        hint: 'DHHOTPOT.Settings.RestCooking.Hint',
         scope: 'world',
         config: true,
-        type: Boolean,
-        default: true,
-        onChange: value => toggleRestButtons(value)
+        type: String,
+        default: 'off',
+        choices: Object.fromEntries(REST_COOKING.map(k => [k, `DHHOTPOT.Settings.RestCooking.${k}`])),
+        onChange: value => applyRestMode(value)
     });
     game.settings.register(MODULE_ID, 'larderStorage', {
         name: 'DHHOTPOT.Settings.LarderStorage.Name',
@@ -98,11 +100,12 @@ Hooks.once('init', () => {
 Hooks.once('setup', () => registerFrameGear());
 registerChatStyling();
 
-/** Beast Feast replaces rest downtime with Make a Feast: hide the rest buttons on character and party sheets. */
-function toggleRestButtons(hidden = game.settings.get(MODULE_ID, 'hideRestButtons')) {
-    document.body.classList.toggle('dh-hotpot-no-rest', !!hidden);
-}
-Hooks.once('ready', () => toggleRestButtons());
+/** Rests: optionally offer cooking as a downtime move, or replace rests with the feast. */
+Hooks.once('ready', () => {
+    registerDowntime(openKitchen);
+    applyRestMode();
+    migrateRestSetting().catch(err => console.warn(`${MODULE_ID} | could not migrate the rest setting`, err));
+});
 
 /**
  * When the module is disabled, put every Hotpot option back to its default, so re-enabling starts fresh.

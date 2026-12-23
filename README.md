@@ -38,7 +38,7 @@ https://github.com/emberite/dh-hotpot/releases/latest/download/module.json
 
 ### The kitchen
 
-Open it with **Make a Feast** on the party sheet (next to the rest buttons), from the Daggerheart sidebar menu, or with the macro `game.modules.get('dh-hotpot').api.open()`.
+Open it with **Make a Feast** on the party sheet (next to the rest buttons), from the Daggerheart sidebar menu, by taking *Make a Feast* as a downtime move (see Settings), or with the macro `game.modules.get('dh-hotpot').api.open()`.
 
 1. **Prep:** the pantry shows every ingredient carried by the party and the party stash, with carry limits. Click or drag ingredients into the pot to see the flavor dice and flavor profile build up. Name the dish and pick who's eating.
 2. **Cook:** roll the pot. Matching dice move to the plate as sets, and when nothing matches you choose a die (or a familiarity token) to discard. **Cook it all** plays out the rest.
@@ -97,7 +97,11 @@ While the setting is on (the default):
 - **Roll flavor dice in 3D:** uses Dice So Nice when it's active.
 - **Larder storage:** a world compendium or an Items folder.
 - **Beast Feast equipment:** the compendium browser filter and the starting gear suggestions.
-- **Hide rest buttons on character and party sheets** (on by default): in Beast Feast the party makes a feast instead of using rest downtime moves, so the short and long rest buttons are hidden on character sheets and the party sheet.
+- **Cooking and rests** (rests unchanged by default): how the feast fits into the system's rests.
+  - **Downtime move on short rests / long rests / short and long rests:** *Make a Feast* is added to the rest dialog as a downtime move. Taking downtime with it selected opens the kitchen. The move only exists in the dialog: the system's Homebrew rest moves are not changed.
+  - **Replace rests with Make a Feast:** in the Beast Feast frame the party makes a feast instead of using rest downtime moves, so the short and long rest buttons are hidden on character sheets and the party sheet.
+
+  Worlds that had the older *Hide rest buttons* option saved as on keep their rests replaced.
 
 Disabling the module puts all of these options back to their defaults. The party cookbooks are kept.
 

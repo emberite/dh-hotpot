@@ -1395,7 +1395,7 @@
   display: none;
 }
 
-/* setting: hide the short/long rest buttons on character and party sheets */
+/* setting restCooking = replace: hide the short/long rest buttons on character and party sheets */
 body.dh-hotpot-no-rest .application.sheet.character [data-action="useDowntime"],
 body.dh-hotpot-no-rest .application.sheet.party [data-action="triggerRest"] {
   display: none !important;
