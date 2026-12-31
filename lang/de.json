@@ -1,0 +1,281 @@
+{
+  "DHHOTPOT": {
+    "Title": "Der Eintopf",
+    "MakeAFeast": "Festmahl kochen",
+    "DefaultName": "Geheimnisvoller Eintopf",
+    "ChatSpeaker": "Der Eintopf",
+    "Tabs": {
+      "kitchen": "Küche",
+      "cookbook": "Kochbuch"
+    },
+    "Step": {
+      "prep": "Vorbereiten",
+      "cooking": "Kochen",
+      "serving": "Servieren",
+      "done": "Festmahl!"
+    },
+    "Flavor": {
+      "sweet": "Süß",
+      "salty": "Salzig",
+      "bitter": "Bitter",
+      "sour": "Sauer",
+      "savory": "Herzhaft",
+      "weird": "Seltsam"
+    },
+    "Pantry": {
+      "Title": "Vorratskammer",
+      "Hint": "Klicke Zutaten an oder ziehe sie in den Topf. Zutaten aus der Seitenleiste oder einem Kompendium gehen auch und werden nicht verbraucht.",
+      "Empty": "Niemand hat Zutaten dabei. Jagt ein paar Bestien oder sammelt Blüten!",
+      "PartyStash": "Gruppenvorrat",
+      "Carry": "Trägt {count} von {max}",
+      "Over": "Über der Traglast (höchstes Attribut)",
+      "NoParty": "Keine aktive Gruppe, daher werden alle Spielercharaktere angezeigt."
+    },
+    "Pot": {
+      "Title": "Der Topf",
+      "DropHere": "Zutaten hier ablegen",
+      "Empty": "Topf leeren",
+      "FlavorDice": "Geschmackswürfel",
+      "Tokens": "Vertrautheitsmarker",
+      "Bland": "Kein Geschmack",
+      "OneDie": "Ein einzelner Würfel kann keinen Pasch bilden. Diese Mahlzeit wäre sofort fertig, mit Bewertung 0."
+    },
+    "Recipe": {
+      "Title": "Rezeptkarte",
+      "Name": "Name des Gerichts",
+      "NamePlaceholder": "Benenne dein Gericht …",
+      "Description": "Beschreibung",
+      "DescriptionPlaceholder": "Wie wird es zubereitet? Wonach riecht es?",
+      "Diners": "Wer isst mit?",
+      "Tier": "Rang der Gruppe",
+      "Familiar": "Vertrauter Geschmack! Er entspricht „{name}“ in eurem Kochbuch.",
+      "FamiliarTokens": "+{n} Marker, die ihr statt eines Würfels ablegen könnt.",
+      "Features": "Besondere Zutaten",
+      "Start": "Loskochen",
+      "StartHint": "Die Zutaten werden aus den Inventaren entfernt."
+    },
+    "Cook": {
+      "Roll": "Topf würfeln",
+      "Rolling": "Es blubbert …",
+      "Auto": "Alles kochen",
+      "AutoHint": "Würfelt bis zum Ende und legt automatisch ab (zuerst Marker, dann den größten Würfel).",
+      "Pick": "Kein Pasch! Wähle einen Würfel zum Ablegen und würfle dann erneut.",
+      "PickToken": "oder setze einen Marker ein",
+      "Tray": "Auf dem Herd",
+      "Plate": "Pasche",
+      "PlateEmpty": "Gleiche Würfel landen hier.",
+      "Rating": "Mahlzeitbewertung",
+      "Round": "Runde {n}",
+      "Left": "Übrige Würfel: {n}",
+      "Done": "Das Essen ist fertig!",
+      "Serve": "Anrichten",
+      "Discarded": "Abgelegt",
+      "LastDrop": "Letzter Tropfen",
+      "Abandon": "Abbrechen"
+    },
+    "Serve": {
+      "Title": "Festmahl servieren",
+      "Hint": "Alle, die mitessen, erhalten die volle Mahlzeitbewertung und verteilen sie auf das Löschen von Trefferpunkten, das Löschen von Stress und das Erhalten von Hoffnung.",
+      "Left": "{n} übrig",
+      "Auto": "Auto",
+      "Go": "Servieren!",
+      "NoDiners": "Niemand isst mit. Geh zurück und wähle nächstes Mal aus, wer mitisst.",
+      "Spicy": "Scharf! Ein Pasch mit 8 oder höher, daher kann dieses Gericht keinen Stress löschen.",
+      "Risky": "Riskant: kein Pasch! Alle, die mitessen, löschen alle Trefferpunkte und allen Stress und erhalten 3 Hoffnung.",
+      "Death": "Riskant: Es gab einen Pasch. Die Mahlzeitbewertung ist 0, und alle, die mitessen, müssen einen Todeszug ausführen.",
+      "Speed": "Auf Tempo getrimmt: Alle, die mitessen, erhalten bis zu ihrer nächsten kurzen Rast +1 Agilität."
+    },
+    "Done": {
+      "Title": "Guten Appetit!",
+      "Again": "Noch ein Festmahl kochen",
+      "Saved": "Im Kochbuch festgehalten.",
+      "FullClear": "Vollständig erholt"
+    },
+    "Res": {
+      "hp": "Trefferpunkte",
+      "stress": "Stress",
+      "hope": "Hoffnung"
+    },
+    "Cookbook": {
+      "Title": "Das Kochbuch der Gruppe",
+      "Empty": "Noch keine Rezepte. Euer erstes Festmahl wird hier festgehalten.",
+      "Times": "Geschmack {n}× gekocht",
+      "Rating": "Bewertung",
+      "DeleteTitle": "Rezept herausreißen",
+      "DeleteBody": "Dieses Rezept aus dem Kochbuch entfernen?",
+      "Hint": "Kocht ihr ein Gericht mit demselben Geschmacksprofil wie ein Rezept hier, erhaltet ihr Marker in Höhe des Rangs der Gruppe.",
+      "CookAgain": "Erneut kochen",
+      "CookAgainHint": "Gib dieselben Zutaten in den Topf. Vertrauter Geschmack bringt Marker!",
+      "Missing": "Es fehlt: {names}",
+      "Busy": "Beendet zuerst die aktuelle Mahlzeit.",
+      "Loaded": "{name} ist wieder im Topf."
+    },
+    "Feature": {
+      "lastDrop": {
+        "name": "Letzter Tropfen",
+        "hint": "Wenn ein Würfel übrig bleibt, würfle ihn und addiere ihn zur Mahlzeitbewertung.",
+        "rolled": "Letzter Tropfen! Der letzte Würfel erhöht die Mahlzeitbewertung um {value}."
+      },
+      "risky": {
+        "name": "Riskant",
+        "hint": "Gar kein Pasch: Alle TP und allen Stress löschen, 3 Hoffnung erhalten. Bei einem Pasch: Mahlzeitbewertung 0 und ein Todeszug."
+      },
+      "spicy": {
+        "name": "Scharf",
+        "hint": "Bei einem Pasch mit 8 oder höher kann dieses Gericht keinen Stress löschen."
+      },
+      "builtForSpeed": {
+        "name": "Auf Tempo getrimmt",
+        "hint": "+1 Agilität bis zu deiner nächsten kurzen Rast."
+      }
+    },
+    "Log": {
+      "Matched": "Pasch: {values}!",
+      "NoMatch": "Kein Pasch …",
+      "Token": "Kein Pasch, einen Marker eingesetzt.",
+      "Discarded": "Kein Pasch, {die} abgelegt ({value})."
+    },
+    "Confirm": {
+      "Title": "Ab in den Topf?",
+      "Body": "Diese Zutaten werden aus den Inventaren entfernt:",
+      "Nothing": "Keine. Nichts im Topf stammt aus einem Inventar."
+    },
+    "Abandon": {
+      "Title": "Mahlzeit abbrechen?",
+      "Body": "Die Zutaten sind bereits verbraucht. Beim Abbrechen wird die Mahlzeit weggeworfen."
+    },
+    "Errors": {
+      "NoGM": "Eine SL muss online sein, damit ihr mit Zutaten anderer Charaktere kochen könnt.",
+      "Timeout": "Die SL hat nicht rechtzeitig geantwortet.",
+      "NotIngredient": "{name} ist keine Zutat."
+    },
+    "Menu": {
+      "Legend": "Beast Feast",
+      "Forge": "Zutatengenerator",
+      "Kitchen": "Festmahl kochen"
+    },
+    "Forge": {
+      "Title": "Zutatengenerator",
+      "Heading": "Werkstatt",
+      "Mode": {
+        "beast": "Bestie",
+        "beastHint": "Gegner*in ausschlachten",
+        "bloom": "Blüte",
+        "bloomHint": "Hoffnungswürfel würfeln",
+        "custom": "Eigene",
+        "customHint": "Von Grund auf"
+      },
+      "DropBeast": "Ziehe eine*n Gegner*in hierher oder wähle unten aus.",
+      "PickBeast": "Gegner*in wählen …",
+      "NotAdversary": "Das ist kein*e Gegner*in.",
+      "Tier": "Rang {n}",
+      "HP": "{n} TP",
+      "Yield": "Zutaten",
+      "HPGuide": "Die maximalen TP bestimmen die Ausbeute: 4 oder weniger → 1, 5–7 → 2, 8–10 → 3, 12+ → 4. Stärkere Bestien liefern eher größere Würfel.",
+      "Harvest": "{n} Zutaten gewinnen",
+      "HarvestNone": "Wähle eine Bestie",
+      "BloomHint": "Einmal pro Rast kann ein SC 1 Hoffnung einsetzen, um eine Blüte zu sammeln: Der Hoffnungswürfel (W12) bestimmt ihren Geschmack.",
+      "RollBloom": "Hoffnungswürfel würfeln",
+      "CustomHint": "Beginne mit einer leeren Zutat und lege jeden Geschmack selbst fest.",
+      "NewCustom": "Neue Zutat",
+      "Drafts": "Frische Zutaten",
+      "NoDrafts": "Gewonnene und gesammelte Zutaten landen hier. Passe sie an und lege sie dann in die Speisekammer oder verteile sie.",
+      "SaveAll": "Alle speichern",
+      "Save": "Speichern",
+      "Discard": "Verwerfen",
+      "PickImage": "Bild wählen",
+      "NamePlaceholder": "Name der Zutat",
+      "PropertyPlaceholder": "Interessante Eigenschaft oder Besonderheit …",
+      "RerollName": "Neuer Name",
+      "RerollProfile": "Zufälliger Geschmack",
+      "RerollProperty": "Neue Eigenschaft",
+      "FlavorHint": "Klick +1, Rechtsklick −1",
+      "MaxFlavors": "Eine Zutat hat höchstens 3 Geschmacksrichtungen.",
+      "Unnamed": "Geheimnisvolle Zutat",
+      "Saved": "{name} in der Speisekammer gespeichert.",
+      "SavedAll": "{n} Zutaten in der Speisekammer gespeichert.",
+      "Given": "{name} → {actor}",
+      "Yields": "Ergibt: {list}",
+      "HarvestOne": "1 Zutat gewinnen",
+      "YieldOne": "Zutat"
+    },
+    "Larder": {
+      "Name": "Beast-Feast-Speisekammer",
+      "Title": "Speisekammer",
+      "InCompendium": "Gespeichert im Kompendium „{name}“.",
+      "InFolder": "Gespeichert im Gegenstandsordner „{name}“.",
+      "NotCreated": "Die Speisekammer wird erstellt, sobald du deine erste Zutat speicherst.",
+      "Open": "Öffnen",
+      "Search": "Speisekammer durchsuchen …",
+      "Give": "Geben an",
+      "GiveTo": "1 an {name} geben",
+      "OpenItem": "Gegenstandsbogen öffnen (zum Geben auf einen Bogen ziehen)",
+      "Empty": "Die Speisekammer ist leer. Schlachte eine Bestie aus oder sammle eine Blüte!",
+      "DeleteTitle": "Aus der Speisekammer entfernen",
+      "DeleteBody": "{name} aus der Speisekammer entfernen? Bereits verteilte Exemplare bleiben, wo sie sind."
+    },
+    "Live": {
+      "Tag": "Live",
+      "Watching": "Du siehst {name} beim Kochen zu",
+      "Broadcasting": "Alle am Tisch sehen bei diesem Festmahl zu.",
+      "Leave": "Verlassen",
+      "Gather": "Alle an den Topf rufen",
+      "GatherHint": "Öffnet die Küche bei allen Spielenden, damit sie dir live beim Kochen zusehen können.",
+      "Gathered": "Die Gruppe versammelt sich um den Topf.",
+      "TheirMove": "{name} steht am Herd. Behaltet den Topf im Auge!",
+      "YourShare": "{name} richtet an. Du kannst den Anteil deines eigenen Charakters anpassen."
+    },
+    "Theme": {
+      "daggerheart-core": "Core",
+      "beast-feast": "Beast Feast",
+      "witherwild": "The Witherwild",
+      "five-banners": "Five Banners Burning",
+      "age-of-umbra": "The Age of Umbra",
+      "motherboard": "Motherboard",
+      "colossus": "Colossus of the Drylands"
+    },
+    "Settings": {
+      "LarderStorage": {
+        "Name": "Speicherort der Speisekammer",
+        "Hint": "Wo der Zutatengenerator gespeicherte Zutaten ablegt.",
+        "compendium": "Weltkompendium",
+        "folder": "Gegenstandsordner"
+      },
+      "Theme": {
+        "Name": "Küchendesign",
+        "Hint": "Farbdesign aus den Bogendesigns des Core Rulebook. „Auto“ folgt dem Design des Gruppenbogens.",
+        "Auto": "Auto (wie Gruppenbogen)"
+      },
+      "DiceSoNice": {
+        "Name": "Geschmackswürfel in 3D würfeln",
+        "Hint": "Nutzt Dice So Nice (falls aktiv) für die Geschmackswürfel, eingefärbt nach Geschmack."
+      },
+      "BeastFeastGear": {
+        "Name": "Ausrüstung für Beast Feast",
+        "Hint": "Der Kompendium-Browser startet mit einem Filter auf Gegenstände aus Beast Feast (lösche den Kampagnenrahmen-Filter, um alles zu sehen), und die Charaktererstellung schlägt die Startausrüstung aus Beast Feast statt der üblichen Klassenausrüstung vor."
+      },
+      "RestCooking": {
+        "Name": "Kochen und Rasten",
+        "Hint": "Wie das Festmahl in die Rasten passt. Als Auszeit-Zug wird „Festmahl kochen“ im Rastdialog angeboten; wird die Auszeit damit durchgeführt, öffnet sich die Küche. „Rasten ersetzen“ folgt dem Rahmen Beast Feast, in dem die Gruppe ein Festmahl kocht, statt Auszeit-Züge zu nutzen: Die Schaltflächen für kurze und lange Rast werden auf den Charakterbögen und dem Gruppenbogen ausgeblendet.",
+        "off": "Rasten unverändert",
+        "short": "Auszeit-Zug bei kurzen Rasten",
+        "long": "Auszeit-Zug bei langen Rasten",
+        "both": "Auszeit-Zug bei kurzen und langen Rasten",
+        "replace": "Rasten durch „Festmahl kochen“ ersetzen (Schaltflächen ausblenden)"
+      }
+    },
+    "Gear": {
+      "FilterLabel": "Kampagnenrahmen"
+    },
+    "Chat": {
+      "Served": "Ein Festmahl wird serviert",
+      "Rating": "Mahlzeitbewertung",
+      "Recorded": "Im Kochbuch der Gruppe festgehalten",
+      "CookedBy": "gekocht von {name}"
+    },
+    "Downtime": {
+      "Name": "Festmahl kochen",
+      "Description": "Sammelt die Zutaten der Gruppe und kocht gemeinsam eine Mahlzeit. Wenn ihr die Auszeit durchführt, öffnet sich die Küche, damit ihr das Festmahl beginnen könnt."
+    }
+  }
+}

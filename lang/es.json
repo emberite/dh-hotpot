@@ -1,0 +1,281 @@
+{
+  "DHHOTPOT": {
+    "Title": "El Hotpot",
+    "MakeAFeast": "Preparar un festín",
+    "DefaultName": "Guiso misterioso",
+    "ChatSpeaker": "El Hotpot",
+    "Tabs": {
+      "kitchen": "Cocina",
+      "cookbook": "Recetario"
+    },
+    "Step": {
+      "prep": "Preparar",
+      "cooking": "Cocinar",
+      "serving": "Servir",
+      "done": "¡Festín!"
+    },
+    "Flavor": {
+      "sweet": "Dulce",
+      "salty": "Salado",
+      "bitter": "Amargo",
+      "sour": "Ácido",
+      "savory": "Sabroso",
+      "weird": "Raro"
+    },
+    "Pantry": {
+      "Title": "Despensa",
+      "Hint": "Haz clic en los ingredientes o arrástralos a la olla. Los de la barra lateral o de un compendio también sirven y no se gastan.",
+      "Empty": "Nadie lleva ingredientes. ¡Caza bestias o recolecta flores!",
+      "PartyStash": "Reserva del grupo",
+      "Carry": "Lleva {count} de {max}",
+      "Over": "Supera el límite de carga (atributo más alto)",
+      "NoParty": "No hay grupo activo, así que se muestran todos los personajes jugadores."
+    },
+    "Pot": {
+      "Title": "La olla",
+      "DropHere": "Suelta ingredientes aquí",
+      "Empty": "Vaciar la olla",
+      "FlavorDice": "Dados de sabor",
+      "Tokens": "Fichas de familiaridad",
+      "Bland": "Sin sabor",
+      "OneDie": "Un solo dado no puede coincidir. Esta comida se terminaría de inmediato con una valoración de 0."
+    },
+    "Recipe": {
+      "Title": "Ficha de receta",
+      "Name": "Nombre del plato",
+      "NamePlaceholder": "Ponle nombre a tu plato…",
+      "Description": "Descripción",
+      "DescriptionPlaceholder": "¿Cómo lo preparas? ¿A qué huele?",
+      "Diners": "¿Quién come?",
+      "Tier": "Rango del grupo",
+      "Familiar": "¡Sabor familiar! Coincide con «{name}» de tu recetario.",
+      "FamiliarTokens": "+{n} fichas que puedes descartar en lugar de un dado.",
+      "Features": "Ingredientes especiales",
+      "Start": "Empezar a cocinar",
+      "StartHint": "Los ingredientes se retiran de los inventarios."
+    },
+    "Cook": {
+      "Roll": "Tirar la olla",
+      "Rolling": "Burbujeando…",
+      "Auto": "Cocinarlo todo",
+      "AutoHint": "Tira hasta terminar, descartando automáticamente (primero las fichas, luego el dado más grande).",
+      "Pick": "¡Sin coincidencias! Elige un dado para descartar y vuelve a tirar.",
+      "PickToken": "o gasta una ficha",
+      "Tray": "Al fuego",
+      "Plate": "Grupos coincidentes",
+      "PlateEmpty": "Los dados que coinciden van aquí.",
+      "Rating": "Valoración de la comida",
+      "Round": "Ronda {n}",
+      "Left": "Dados restantes: {n}",
+      "Done": "¡La comida está lista!",
+      "Serve": "Emplatar",
+      "Discarded": "Descartados",
+      "LastDrop": "Última gota",
+      "Abandon": "Abandonar"
+    },
+    "Serve": {
+      "Title": "Servir el festín",
+      "Hint": "Cada comensal recibe la valoración completa de la comida para repartirla entre eliminar Puntos de Golpe, eliminar Estrés y ganar Esperanza.",
+      "Left": "quedan {n}",
+      "Auto": "Auto",
+      "Go": "¡A la mesa!",
+      "NoDiners": "Nadie come. La próxima vez, vuelve atrás y elige comensales.",
+      "Spicy": "¡Picante! Un grupo coincidió con 8 o más, así que este plato no puede eliminar Estrés.",
+      "Risky": "Arriesgado: ¡sin coincidencias! Cada comensal elimina todos sus Puntos de Golpe y Estrés, y gana 3 de Esperanza.",
+      "Death": "Arriesgado: los dados coincidieron. La valoración de la comida es 0 y cada comensal debe hacer un movimiento de muerte.",
+      "Speed": "Hecho para correr: cada comensal obtiene +1 a Agilidad hasta su próximo descanso corto."
+    },
+    "Done": {
+      "Title": "¡Buen provecho!",
+      "Again": "Cocinar otro festín",
+      "Saved": "Anotado en el recetario.",
+      "FullClear": "Recuperación total"
+    },
+    "Res": {
+      "hp": "Puntos de Golpe",
+      "stress": "Estrés",
+      "hope": "Esperanza"
+    },
+    "Cookbook": {
+      "Title": "El recetario del grupo",
+      "Empty": "Aún no hay recetas. Aquí se anotará tu primer festín.",
+      "Times": "Sabor cocinado {n}×",
+      "Rating": "Valoración",
+      "DeleteTitle": "Arrancar receta",
+      "DeleteBody": "¿Quitar esta receta del recetario?",
+      "Hint": "Cocinar un plato con el mismo perfil de sabor que una receta de aquí añade tantas fichas como el rango del grupo.",
+      "CookAgain": "Cocinar de nuevo",
+      "CookAgainHint": "Pon los mismos ingredientes en la olla. ¡Un sabor familiar da fichas!",
+      "Missing": "Faltan: {names}",
+      "Busy": "Termina primero la comida actual.",
+      "Loaded": "{name} vuelve a la olla."
+    },
+    "Feature": {
+      "lastDrop": {
+        "name": "Última gota",
+        "hint": "Cuando quede un solo dado, tíralo y súmalo a la valoración de la comida.",
+        "rolled": "¡Última gota! El último dado suma {value} a la valoración de la comida."
+      },
+      "risky": {
+        "name": "Arriesgado",
+        "hint": "Sin ninguna coincidencia: elimina todos los PG y el Estrés, y gana 3 de Esperanza. Con cualquier coincidencia: valoración 0 y un movimiento de muerte."
+      },
+      "spicy": {
+        "name": "Picante",
+        "hint": "Si los dados coinciden con 8 o más, este plato no puede eliminar Estrés."
+      },
+      "builtForSpeed": {
+        "name": "Hecho para correr",
+        "hint": "+1 a Agilidad hasta tu próximo descanso corto."
+      }
+    },
+    "Log": {
+      "Matched": "¡Coinciden {values}!",
+      "NoMatch": "Sin coincidencias…",
+      "Token": "Sin coincidencias; se gasta una ficha.",
+      "Discarded": "Sin coincidencias; se descarta un {die} ({value})."
+    },
+    "Confirm": {
+      "Title": "¿A la olla?",
+      "Body": "Estos ingredientes se retirarán de los inventarios:",
+      "Nothing": "Ninguno. Todo lo que hay en la olla viene de fuera de los inventarios."
+    },
+    "Abandon": {
+      "Title": "¿Abandonar la comida?",
+      "Body": "Los ingredientes ya se han usado. Si abandonas, la comida se tira."
+    },
+    "Errors": {
+      "NoGM": "Hace falta un DJ conectado para cocinar con ingredientes de otros personajes.",
+      "Timeout": "El DJ no respondió a tiempo.",
+      "NotIngredient": "{name} no es un ingrediente."
+    },
+    "Menu": {
+      "Legend": "Beast Feast",
+      "Forge": "Generador de ingredientes",
+      "Kitchen": "Preparar un festín"
+    },
+    "Forge": {
+      "Title": "Generador de ingredientes",
+      "Heading": "Crear",
+      "Mode": {
+        "beast": "Bestia",
+        "beastHint": "Despieza un adversario",
+        "bloom": "Flor",
+        "bloomHint": "Tira el dado de Esperanza",
+        "custom": "Propio",
+        "customHint": "Desde cero"
+      },
+      "DropBeast": "Arrastra un adversario aquí o elige uno abajo.",
+      "PickBeast": "Elige un adversario…",
+      "NotAdversary": "Eso no es un adversario.",
+      "Tier": "Rango {n}",
+      "HP": "{n} PG",
+      "Yield": "ingredientes",
+      "HPGuide": "Los PG máximos determinan la cosecha: 4 o menos → 1, 5–7 → 2, 8–10 → 3, 12+ → 4. Las bestias más fuertes tienden a dar dados más grandes.",
+      "Harvest": "Obtener {n} ingredientes",
+      "HarvestNone": "Elige una bestia",
+      "BloomHint": "Una vez por descanso, un PJ puede gastar una Esperanza para recolectar una flor: tira su dado de Esperanza (d12) para determinar el sabor.",
+      "RollBloom": "Tirar el dado de Esperanza",
+      "CustomHint": "Empieza con un ingrediente en blanco y define tú cada sabor.",
+      "NewCustom": "Nuevo ingrediente",
+      "Drafts": "Ingredientes frescos",
+      "NoDrafts": "Los ingredientes obtenidos y recolectados aparecen aquí. Ajústalos y luego guárdalos en la alacena o repártelos.",
+      "SaveAll": "Guardar todo",
+      "Save": "Guardar",
+      "Discard": "Descartar",
+      "PickImage": "Elegir una imagen",
+      "NamePlaceholder": "Nombre del ingrediente",
+      "PropertyPlaceholder": "Propiedad o rasgo interesante…",
+      "RerollName": "Nuevo nombre",
+      "RerollProfile": "Sabores al azar",
+      "RerollProperty": "Nueva propiedad",
+      "FlavorHint": "clic +1, clic derecho −1",
+      "MaxFlavors": "Un ingrediente tiene como máximo 3 sabores.",
+      "Unnamed": "Ingrediente misterioso",
+      "Saved": "{name} se ha guardado en la alacena.",
+      "SavedAll": "{n} ingredientes guardados en la alacena.",
+      "Given": "{name} → {actor}",
+      "Yields": "Da: {list}",
+      "HarvestOne": "Obtener 1 ingrediente",
+      "YieldOne": "ingrediente"
+    },
+    "Larder": {
+      "Name": "Alacena de Beast Feast",
+      "Title": "Alacena",
+      "InCompendium": "Guardado en el compendio «{name}».",
+      "InFolder": "Guardado en la carpeta de Objetos «{name}».",
+      "NotCreated": "La alacena se crea al guardar tu primer ingrediente.",
+      "Open": "Abrir",
+      "Search": "Buscar en la alacena…",
+      "Give": "Dar a",
+      "GiveTo": "Dar 1 a {name}",
+      "OpenItem": "Abrir la hoja del objeto (arrástrala a cualquier hoja para darlo)",
+      "Empty": "La alacena está vacía. ¡Despieza una bestia o recolecta una flor!",
+      "DeleteTitle": "Quitar de la alacena",
+      "DeleteBody": "¿Quitar {name} de la alacena? Las copias ya repartidas se quedan donde están."
+    },
+    "Live": {
+      "Tag": "En vivo",
+      "Watching": "Viendo cocinar a {name}",
+      "Broadcasting": "Toda la mesa está viendo este festín.",
+      "Leave": "Salir",
+      "Gather": "Llamar a todos a la olla",
+      "GatherHint": "Abre la cocina a todos los jugadores para que te vean cocinar en vivo.",
+      "Gathered": "El grupo se reúne en torno a la olla.",
+      "TheirMove": "{name} está a los fogones. ¡Atención a la olla!",
+      "YourShare": "{name} está emplatando. Puedes ajustar la parte de tu propio personaje."
+    },
+    "Theme": {
+      "daggerheart-core": "Básico",
+      "beast-feast": "Beast Feast",
+      "witherwild": "The Witherwild",
+      "five-banners": "Five Banners Burning",
+      "age-of-umbra": "The Age of Umbra",
+      "motherboard": "Motherboard",
+      "colossus": "Colossus of the Drylands"
+    },
+    "Settings": {
+      "LarderStorage": {
+        "Name": "Almacenamiento de la alacena",
+        "Hint": "Dónde guarda los ingredientes el generador de ingredientes.",
+        "compendium": "Compendio del mundo",
+        "folder": "Carpeta de Objetos"
+      },
+      "Theme": {
+        "Name": "Tema de la cocina",
+        "Hint": "Tema de color tomado de los temas de hoja de Core Rulebook. Automático sigue el tema de la hoja del grupo.",
+        "Auto": "Automático (como la hoja del grupo)"
+      },
+      "DiceSoNice": {
+        "Name": "Tirar los dados de sabor en 3D",
+        "Hint": "Usa Dice So Nice (si está activo) para los dados de sabor, con un color por sabor."
+      },
+      "BeastFeastGear": {
+        "Name": "Equipo de Beast Feast",
+        "Hint": "El navegador de compendio empieza filtrado por los objetos de Beast Feast (quita el filtro Marco de campaña para verlo todo), y la creación de personajes sugiere el equipo inicial de Beast Feast en lugar del habitual de la clase."
+      },
+      "RestCooking": {
+        "Name": "Cocina y descansos",
+        "Hint": "Cómo encaja el festín en los descansos. Como movimiento de descanso, Preparar un festín se ofrece en el diálogo de descanso, y descansar con esa opción elegida abre la cocina. Sustituir los descansos sigue el marco Beast Feast, donde el grupo prepara un festín en lugar de usar los movimientos de descanso: los botones de descanso corto y largo se ocultan en las hojas de personaje y en la del grupo.",
+        "off": "Descansos sin cambios",
+        "short": "Movimiento en descansos cortos",
+        "long": "Movimiento en descansos largos",
+        "both": "Movimiento en descansos cortos y largos",
+        "replace": "Sustituir los descansos por Preparar un festín (oculta los botones de descanso)"
+      }
+    },
+    "Gear": {
+      "FilterLabel": "Marco de campaña"
+    },
+    "Chat": {
+      "Served": "El festín está servido",
+      "Rating": "Valoración de la comida",
+      "Recorded": "Anotado en el recetario del grupo",
+      "CookedBy": "cocinado por {name}"
+    },
+    "Downtime": {
+      "Name": "Preparar un festín",
+      "Description": "Reúnan los ingredientes del grupo y cocinen juntos una comida. Al iniciar el descanso, se abre la cocina de Hotpot para empezar el festín."
+    }
+  }
+}

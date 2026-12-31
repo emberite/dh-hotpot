@@ -1,0 +1,281 @@
+{
+  "DHHOTPOT": {
+    "Title": "La marmite",
+    "MakeAFeast": "Préparer un festin",
+    "DefaultName": "Ragoût mystère",
+    "ChatSpeaker": "La marmite",
+    "Tabs": {
+      "kitchen": "Cuisine",
+      "cookbook": "Livre de recettes"
+    },
+    "Step": {
+      "prep": "Préparer",
+      "cooking": "Cuire",
+      "serving": "Servir",
+      "done": "Festin !"
+    },
+    "Flavor": {
+      "sweet": "Sucré",
+      "salty": "Salé",
+      "bitter": "Amer",
+      "sour": "Acide",
+      "savory": "Savoureux",
+      "weird": "Étrange"
+    },
+    "Pantry": {
+      "Title": "Garde-manger",
+      "Hint": "Cliquez sur les ingrédients ou glissez-les dans la marmite. Ceux de la barre latérale ou d’un compendium fonctionnent aussi et ne sont pas consommés.",
+      "Empty": "Personne ne transporte d’ingrédients. Chassez des bêtes ou cueillez des fleurs !",
+      "PartyStash": "Réserve du groupe",
+      "Carry": "{count} transportés sur {max}",
+      "Over": "Au-delà de la limite de transport (trait le plus élevé)",
+      "NoParty": "Aucun groupe actif : tous les personnages joueurs sont affichés."
+    },
+    "Pot": {
+      "Title": "La marmite",
+      "DropHere": "Déposez les ingrédients ici",
+      "Empty": "Vider la marmite",
+      "FlavorDice": "Dés de saveur",
+      "Tokens": "Jetons de familiarité",
+      "Bland": "Aucune saveur",
+      "OneDie": "Un seul dé ne peut pas former de paire. Ce repas serait terminé aussitôt, avec une note de 0."
+    },
+    "Recipe": {
+      "Title": "Fiche de recette",
+      "Name": "Nom du plat",
+      "NamePlaceholder": "Nommez votre plat…",
+      "Description": "Description",
+      "DescriptionPlaceholder": "Comment le préparez-vous ? Quelle odeur a-t-il ?",
+      "Diners": "Qui mange ?",
+      "Tier": "Palier du groupe",
+      "Familiar": "Saveur familière ! Elle correspond à « {name} » dans votre livre de recettes.",
+      "FamiliarTokens": "+{n} jetons que vous pouvez défausser à la place d’un dé.",
+      "Features": "Ingrédients spéciaux",
+      "Start": "Lancer la cuisson",
+      "StartHint": "Les ingrédients sont retirés des inventaires."
+    },
+    "Cook": {
+      "Roll": "Lancer les dés",
+      "Rolling": "Ça mijote…",
+      "Auto": "Tout cuire",
+      "AutoHint": "Lance jusqu’à la fin en défaussant automatiquement (d’abord les jetons, puis le plus gros dé).",
+      "Pick": "Aucune paire ! Choisissez un dé à défausser, puis relancez.",
+      "PickToken": "ou dépensez un jeton",
+      "Tray": "Sur le feu",
+      "Plate": "Séries réunies",
+      "PlateEmpty": "Les dés identiques arrivent ici.",
+      "Rating": "Note du repas",
+      "Round": "Tour {n}",
+      "Left": "Dés restants : {n}",
+      "Done": "Le repas est prêt !",
+      "Serve": "Dresser les assiettes",
+      "Discarded": "Défaussés",
+      "LastDrop": "Dernière goutte",
+      "Abandon": "Abandonner"
+    },
+    "Serve": {
+      "Title": "Servir le festin",
+      "Hint": "Chaque convive reçoit toute la note du repas, à répartir entre effacer des points de Blessure, effacer du Stress et gagner de l’Espoir.",
+      "Left": "reste {n}",
+      "Auto": "Auto",
+      "Go": "Servir !",
+      "NoDiners": "Personne ne mange. Revenez en arrière et choisissez des convives la prochaine fois.",
+      "Spicy": "Épicé ! Une série a été réunie sur 8 ou plus : ce plat ne peut pas effacer de Stress.",
+      "Risky": "Risqué : aucune paire ! Chaque convive efface tous ses points de Blessure et tout son Stress et gagne 3 Espoirs.",
+      "Death": "Risqué : des dés identiques sont sortis. La note du repas est de 0 et chaque convive doit faire un acte de mort.",
+      "Speed": "Taillé pour la vitesse : chaque convive gagne +1 en Agilité jusqu’à son prochain court repos."
+    },
+    "Done": {
+      "Title": "Bon appétit !",
+      "Again": "Préparer un autre festin",
+      "Saved": "Noté dans le livre de recettes.",
+      "FullClear": "Tout est effacé"
+    },
+    "Res": {
+      "hp": "Points de Blessure",
+      "stress": "Stress",
+      "hope": "Espoir"
+    },
+    "Cookbook": {
+      "Title": "Le livre de recettes du groupe",
+      "Empty": "Aucune recette pour l’instant. Votre premier festin sera noté ici.",
+      "Times": "Saveur cuisinée {n}×",
+      "Rating": "Note",
+      "DeleteTitle": "Arracher la recette",
+      "DeleteBody": "Retirer cette recette du livre ?",
+      "Hint": "Cuisiner un plat au même profil de saveurs qu’une recette de ce livre ajoute un nombre de jetons égal au palier du groupe.",
+      "CookAgain": "Recuisiner",
+      "CookAgainHint": "Remettez les mêmes ingrédients dans la marmite. Une saveur familière donne des jetons !",
+      "Missing": "Il manque : {names}",
+      "Busy": "Terminez d’abord le repas en cours.",
+      "Loaded": "{name} : de retour dans la marmite."
+    },
+    "Feature": {
+      "lastDrop": {
+        "name": "Dernière goutte",
+        "hint": "Quand il ne reste qu’un dé, lancez-le et ajoutez-le à la note du repas.",
+        "rolled": "Dernière goutte ! Le dernier dé ajoute {value} à la note du repas."
+      },
+      "risky": {
+        "name": "Risqué",
+        "hint": "Aucune paire : effacez tous les PB et le Stress, gagnez 3 Espoirs. Au moins une paire : note du repas de 0 et un acte de mort."
+      },
+      "spicy": {
+        "name": "Épicé",
+        "hint": "Si des dés identiques sortent sur 8 ou plus, ce plat ne peut pas effacer de Stress."
+      },
+      "builtForSpeed": {
+        "name": "Taillé pour la vitesse",
+        "hint": "+1 en Agilité jusqu’à votre prochain court repos."
+      }
+    },
+    "Log": {
+      "Matched": "Série de {values} !",
+      "NoMatch": "Aucune paire…",
+      "Token": "Aucune paire, un jeton dépensé.",
+      "Discarded": "Aucune paire, {die} défaussé ({value})."
+    },
+    "Confirm": {
+      "Title": "Dans la marmite ?",
+      "Body": "Ces ingrédients seront retirés des inventaires :",
+      "Nothing": "Aucun. Tout ce qui est dans la marmite vient d’ailleurs que des inventaires."
+    },
+    "Abandon": {
+      "Title": "Abandonner le repas ?",
+      "Body": "Les ingrédients sont déjà utilisés. Si vous abandonnez, le repas est perdu."
+    },
+    "Errors": {
+      "NoGM": "Un MJ doit être connecté pour cuisiner avec les ingrédients d’autres personnages.",
+      "Timeout": "Le MJ n’a pas répondu à temps.",
+      "NotIngredient": "{name} n’est pas un ingrédient."
+    },
+    "Menu": {
+      "Legend": "Beast Feast",
+      "Forge": "Générateur d’ingrédients",
+      "Kitchen": "Préparer un festin"
+    },
+    "Forge": {
+      "Title": "Générateur d’ingrédients",
+      "Heading": "Forge",
+      "Mode": {
+        "beast": "Bête",
+        "beastHint": "Dépecer un adversaire",
+        "bloom": "Fleur",
+        "bloomHint": "Lancer le dé d’Espoir",
+        "custom": "Libre",
+        "customHint": "En partant de zéro"
+      },
+      "DropBeast": "Glissez un adversaire ici, ou choisissez-en un ci-dessous.",
+      "PickBeast": "Choisissez un adversaire…",
+      "NotAdversary": "Ce n’est pas un adversaire.",
+      "Tier": "Palier {n}",
+      "HP": "{n} PB",
+      "Yield": "ingrédients",
+      "HPGuide": "Les PB max déterminent la récolte : 4 ou moins → 1, 5–7 → 2, 8–10 → 3, 12+ → 4. Les bêtes plus puissantes tendent vers de plus gros dés.",
+      "Harvest": "Récolter {n} ingrédients",
+      "HarvestNone": "Choisissez une bête à dépecer",
+      "BloomHint": "Une fois par repos, un PJ peut dépenser un Espoir pour cueillir une fleur : il lance son dé d’Espoir (d12) pour en déterminer la saveur.",
+      "RollBloom": "Lancer le dé d’Espoir",
+      "CustomHint": "Partez d’un ingrédient vierge et choisissez vous-même chaque saveur.",
+      "NewCustom": "Nouvel ingrédient",
+      "Drafts": "Ingrédients frais",
+      "NoDrafts": "Les ingrédients récoltés et cueillis arrivent ici. Ajustez-les, puis rangez-les dans le cellier ou distribuez-les.",
+      "SaveAll": "Tout enregistrer",
+      "Save": "Enregistrer",
+      "Discard": "Jeter",
+      "PickImage": "Choisir une image",
+      "NamePlaceholder": "Nom de l’ingrédient",
+      "PropertyPlaceholder": "Propriété ou aptitude intéressante…",
+      "RerollName": "Nouveau nom",
+      "RerollProfile": "Saveurs aléatoires",
+      "RerollProperty": "Nouvelle propriété",
+      "FlavorHint": "clic +1, clic droit −1",
+      "MaxFlavors": "Un ingrédient a au maximum 3 saveurs.",
+      "Unnamed": "Ingrédient mystère",
+      "Saved": "{name} : rangé dans le cellier.",
+      "SavedAll": "{n} ingrédients rangés dans le cellier.",
+      "Given": "{name} → {actor}",
+      "Yields": "Donne : {list}",
+      "HarvestOne": "Récolter 1 ingrédient",
+      "YieldOne": "ingrédient"
+    },
+    "Larder": {
+      "Name": "Cellier de Beast Feast",
+      "Title": "Cellier",
+      "InCompendium": "Rangé dans le compendium « {name} ».",
+      "InFolder": "Rangé dans le dossier d’objets « {name} ».",
+      "NotCreated": "Le cellier est créé quand vous enregistrez votre premier ingrédient.",
+      "Open": "Ouvrir",
+      "Search": "Chercher dans le cellier…",
+      "Give": "Donner à",
+      "GiveTo": "En donner 1 à {name}",
+      "OpenItem": "Ouvrir la feuille de l’objet (à glisser sur une feuille pour le donner)",
+      "Empty": "Le cellier est vide. Dépecez une bête ou cueillez une fleur !",
+      "DeleteTitle": "Retirer du cellier",
+      "DeleteBody": "Retirer {name} du cellier ? Les exemplaires déjà distribués restent où ils sont."
+    },
+    "Live": {
+      "Tag": "En direct",
+      "Watching": "Aux fourneaux : {name}",
+      "Broadcasting": "Toute la table regarde ce festin.",
+      "Leave": "Quitter",
+      "Gather": "Appeler tout le monde",
+      "GatherHint": "Ouvre la cuisine chez tous les joueurs pour qu’ils vous regardent cuisiner en direct.",
+      "Gathered": "Le groupe se rassemble autour de la marmite.",
+      "TheirMove": "{name} est aux fourneaux. Surveillez la marmite !",
+      "YourShare": "{name} dresse les assiettes. Vous pouvez ajuster la part de votre propre personnage."
+    },
+    "Theme": {
+      "daggerheart-core": "Base",
+      "beast-feast": "Beast Feast",
+      "witherwild": "Le Folagreste",
+      "five-banners": "Five Banners Burning",
+      "age-of-umbra": "The Age of Umbra",
+      "motherboard": "Motherboard",
+      "colossus": "Colossus of the Drylands"
+    },
+    "Settings": {
+      "LarderStorage": {
+        "Name": "Emplacement du cellier",
+        "Hint": "Où le générateur d’ingrédients range les ingrédients enregistrés.",
+        "compendium": "Compendium du monde",
+        "folder": "Dossier d’objets"
+      },
+      "Theme": {
+        "Name": "Thème de la cuisine",
+        "Hint": "Thème de couleurs issu des thèmes de feuille du Core Rulebook. Auto suit le thème de la feuille de groupe.",
+        "Auto": "Auto (comme la feuille de groupe)"
+      },
+      "DiceSoNice": {
+        "Name": "Lancer les dés de saveur en 3D",
+        "Hint": "Utilise Dice So Nice (s’il est actif) pour les dés de saveur, colorés selon la saveur."
+      },
+      "BeastFeastGear": {
+        "Name": "Équipement Beast Feast",
+        "Hint": "L’explorateur de compendiums s’ouvre filtré sur les objets de Beast Feast (retirez le filtre Cadre de campagne pour tout voir), et la création de personnage propose l’équipement de départ de Beast Feast au lieu de l’équipement de classe habituel."
+      },
+      "RestCooking": {
+        "Name": "Cuisine et repos",
+        "Hint": "La place du festin dans les repos. En tant qu’acte de pause, Préparer un festin est proposé dans la fenêtre de repos, et faire la pause en l’ayant choisi ouvre la cuisine. Remplacer les repos suit le cadre Beast Feast, où le groupe prépare un festin au lieu d’utiliser les actes de pause : les boutons de court et de long repos sont masqués sur les feuilles de personnage et la feuille de groupe.",
+        "off": "Repos inchangés",
+        "short": "Acte de pause lors des courts repos",
+        "long": "Acte de pause lors des longs repos",
+        "both": "Acte de pause lors des courts et longs repos",
+        "replace": "Remplacer les repos par Préparer un festin (masque les boutons de repos)"
+      }
+    },
+    "Gear": {
+      "FilterLabel": "Cadre de campagne"
+    },
+    "Chat": {
+      "Served": "Un festin est servi",
+      "Rating": "Note du repas",
+      "Recorded": "Noté dans le livre de recettes du groupe",
+      "CookedBy": "cuisiné par {name}"
+    },
+    "Downtime": {
+      "Name": "Préparer un festin",
+      "Description": "Réunissez les ingrédients du groupe et cuisinez un repas ensemble. Quand vous faites une pause, la cuisine de la marmite s’ouvre pour lancer le festin."
+    }
+  }
+}
