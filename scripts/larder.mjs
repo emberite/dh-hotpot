@@ -4,13 +4,20 @@
  */
 import { FLAVOR_KEYS, MODULE_ID } from './flavors.mjs';
 
-export const PACK_NAME = 'hotpot-larder';
+export const PACK_NAME = 'potluck-larder';
+/** The larder's name from when the module was called Hotpot: still used where it exists. */
+const LEGACY_PACK_NAME = 'hotpot-larder';
 const FOLDER_FLAG = 'larder';
 
-const L = key => game.i18n.localize(`DHHOTPOT.${key}`);
+const L = key => game.i18n.localize(`DHPOTLUCK.${key}`);
 
 export function isIngredient(item) {
     return item?.type === 'loot' && item.system?.category === 'ingredient';
+}
+
+/** The larder compendium, if this world has one. */
+export function larderPack() {
+    return game.packs.get(`world.${PACK_NAME}`) ?? game.packs.get(`world.${LEGACY_PACK_NAME}`);
 }
 
 export function storageMode() {
@@ -31,7 +38,7 @@ export async function getLarder({ create = false } = {}) {
         }
         return folder ? { mode: 'folder', folder } : null;
     }
-    let pack = game.packs.get(`world.${PACK_NAME}`);
+    let pack = larderPack();
     let created = false;
     if (!pack && create) {
         created = true;
@@ -42,37 +49,29 @@ export async function getLarder({ create = false } = {}) {
             system: game.system.id
         });
     }
-    // a larder we just made always goes in the Hotpot folder (old settings can outlive a deleted pack)
+    // a larder we just made always goes in the Potluck folder (old settings can outlive a deleted pack)
     if (pack && created) await placeLarder(pack, { force: true });
     return pack ? { mode: 'compendium', pack } : null;
 }
 
-/** The "Hotpot" compendium folder: wherever the module's own compendiums live, else a top-level one. */
-function hotpotFolder() {
+/** The "Potluck" compendium folder: wherever the module's own compendiums live, else a top-level one. */
+function potluckFolder() {
     const own = game.packs.get(`${MODULE_ID}.beast-feast-adversaries`)?.folder;
     if (own) return own;
-    return game.folders.find(f => f.type === 'Compendium' && f.name === 'Hotpot' && !f.folder) ?? null;
+    return game.folders.find(f => f.type === 'Compendium' && f.name === 'Potluck' && !f.folder) ?? null;
 }
 
 /**
- * Versions before 0.5.1 nested the Hotpot folder inside "Daggerheart". Foundry only rebuilds pack folders
- * when the set of active compendiums changes, so existing worlds keep that layout; lift it to the top level.
- */
-export async function liftHotpotFolder() {
-    if (!game.user.isGM) return;
-    const folder = game.packs.get(`${MODULE_ID}.beast-feast-adversaries`)?.folder;
-    if (folder?.name === 'Hotpot' && folder.folder?.name === 'Daggerheart') await folder.update({ folder: null });
-}
-
-/**
- * Put the world larder compendium in the Hotpot folder next to the module's compendiums,
+ * Put the world larder compendium in the Potluck folder next to the module's compendiums,
  * unless the GM has already filed it somewhere themselves.
  */
-export async function placeLarder(pack = game.packs.get(`world.${PACK_NAME}`), { force = false } = {}) {
+export async function placeLarder(pack = larderPack(), { force = false } = {}) {
     if (!pack || !game.user.isGM) return;
     // undefined = never filed; null = the GM deliberately put it at the top level, so leave it
-    if (!force && pack.config?.folder !== undefined) return;
-    const folder = hotpotFolder();
+    // (a larder still in the old module's Hotpot folder moves along to the new one)
+    const inOldFolder = pack.folder?.name === 'Hotpot';
+    if (!force && !inOldFolder && pack.config?.folder !== undefined) return;
+    const folder = potluckFolder();
     if (folder) await pack.setFolder(folder);
 }
 

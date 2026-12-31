@@ -10,7 +10,7 @@
 import { MODULE_ID } from './flavors.mjs';
 
 export const REST_COOKING = ['off', 'short', 'long', 'both', 'replace'];
-export const COOK_MOVE = 'dhHotpotFeast';
+export const COOK_MOVE = 'dhPotluckFeast';
 const COOK_IMG = 'icons/tools/cooking/pot-camping-iron-black.webp';
 
 const CATEGORIES = { short: ['shortRest'], long: ['longRest'], both: ['shortRest', 'longRest'] };
@@ -21,16 +21,16 @@ export function restCooking() {
 
 /** Hide the rest buttons only when the feast replaces rests. */
 export function applyRestMode(mode = restCooking()) {
-    document.body.classList.toggle('dh-hotpot-no-rest', mode === 'replace');
+    document.body.classList.toggle('dh-potluck-no-rest', mode === 'replace');
 }
 
 function cookMove() {
     return {
         id: COOK_MOVE,
-        name: game.i18n.localize('DHHOTPOT.Downtime.Name'),
+        name: game.i18n.localize('DHPOTLUCK.Downtime.Name'),
         icon: 'fa-solid fa-fire-burner',
         img: COOK_IMG,
-        description: `<p>${game.i18n.localize('DHHOTPOT.Downtime.Description')}</p>`,
+        description: `<p>${game.i18n.localize('DHPOTLUCK.Downtime.Description')}</p>`,
         actions: [],
         effects: []
     };
@@ -54,8 +54,8 @@ export function registerDowntime(openKitchen) {
     // Add the move to this dialog's own copy of the rest moves, before its first render.
     const prepareContext = Downtime.prototype._prepareContext;
     Downtime.prototype._prepareContext = async function (options) {
-        if (!this._dhHotpotMove) {
-            this._dhHotpotMove = true;
+        if (!this._dhPotluckMove) {
+            this._dhPotluckMove = true;
             for (const cat of CATEGORIES[restCooking()] ?? []) {
                 const moves = this.moveData?.[cat]?.moves;
                 if (moves && !moves[COOK_MOVE]) moves[COOK_MOVE] = cookMove();
@@ -87,27 +87,7 @@ export function registerDowntime(openKitchen) {
         for (const link of links) {
             delete link.dataset.tooltip;
             link.dataset.tooltipHtml = tooltip;
-            link.classList.add('dh-hotpot-move');
+            link.classList.add('dh-potluck-move');
         }
     });
-}
-
-/**
- * Worlds from before `restCooking` had a Boolean `hideRestButtons` (default on). A world that saved it
- * as on keeps rests replaced by the feast; anything else starts on the new default (rests unchanged).
- * The old setting is deleted once read.
- */
-export async function migrateRestSetting() {
-    if (!game.user.isActiveGM) return;
-    const storage = game.settings.storage.get('world');
-    const old = storage?.getSetting(`${MODULE_ID}.hideRestButtons`);
-    if (!old) return;
-    let value = old.value;
-    if (typeof value === 'string') {
-        try { value = JSON.parse(value); } catch { /* keep the raw value */ }
-    }
-    const current = storage.getSetting(`${MODULE_ID}.restCooking`);
-    if (!current && value === true) await game.settings.set(MODULE_ID, 'restCooking', 'replace');
-    await old.delete();
-    console.log(`${MODULE_ID} | migrated hideRestButtons=${value} to restCooking=${restCooking()}`);
 }

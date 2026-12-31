@@ -1,14 +1,14 @@
-# Hotpot: Beast Feast Cooking
+# Potluck: Beast Feast Cooking
 
 A Foundry VTT module for running the **Beast Feast** campaign frame in [Daggerheart](https://www.daggerheart.com). It turns cooking into a shared, animated scene at the table. Throw ingredients into the pot, roll the flavor dice, collect matches and serve the Meal Rating to the party. It also adds a GM ingredient generator, Beast Feast equipment in character creation, a ready-to-use campaign map and a compendium of food-themed adversaries for Tiers 1–4.
 
-![The Hotpot kitchen with ingredients bubbling in the pot](docs/img/kitchen-pot.webp)
+![The Potluck kitchen with ingredients bubbling in the pot](docs/img/kitchen-pot.webp)
 
 ## Requirements
 
 - [**Foundry VTT**](https://foundryvtt.com/) v14
 - [**Daggerheart**](https://foundryborne.online/) system 2.12 or later
-- [**Daggerheart Core Rulebook**](https://www.foundryvtt.store/products/daggerheart-core) module (`daggerheart-core`): provides the Beast Feast ingredient items, the ingredient generator tables, the campaign map and the art and theme the kitchen uses. Hotpot doesn't include any of that content itself.
+- [**Daggerheart Core Rulebook**](https://www.foundryvtt.store/products/daggerheart-core) module (`daggerheart-core`): provides the Beast Feast ingredient items, the ingredient generator tables, the campaign map and the art and theme the kitchen uses. Potluck doesn't include any of that content itself.
 - Optional: [**Dice So Nice**](https://foundryvtt.com/packages/dice-so-nice) for 3D flavor dice
 
 ## Installation
@@ -16,8 +16,14 @@ A Foundry VTT module for running the **Beast Feast** campaign frame in [Daggerhe
 In Foundry's **Add-on Modules → Install Module**, paste this manifest URL:
 
 ```
-https://github.com/emberite/dh-hotpot/releases/latest/download/module.json
+https://github.com/emberite/dh-potluck/releases/latest/download/module.json
 ```
+
+### Upgrading from Hotpot
+
+Before 0.8.0 this module was called **Hotpot** (`dh-hotpot`). Foundry sees Potluck as a new module, so install it with the manifest URL above, then in each world open **Manage Modules**, enable Potluck and disable Hotpot in the same save.
+
+The first time a GM loads the world, Potluck copies over the party cookbooks, the ingredients harvested from adversaries, your larder and your old meal cards. Check Potluck's settings afterwards: Hotpot resets its options when it's disabled, so they may be back at their defaults.
 
 ## A meal from start to finish
 
@@ -38,7 +44,7 @@ https://github.com/emberite/dh-hotpot/releases/latest/download/module.json
 
 ### The kitchen
 
-Open it with **Make a Feast** on the party sheet (next to the rest buttons), from the Daggerheart sidebar menu, by taking *Make a Feast* as a downtime move (see Settings), or with the macro `game.modules.get('dh-hotpot').api.open()`.
+Open it with **Make a Feast** on the party sheet (next to the rest buttons), from the Daggerheart sidebar menu, by taking *Make a Feast* as a downtime move (see Settings), or with the macro `game.modules.get('dh-potluck').api.open()`.
 
 1. **Prep:** the pantry shows every ingredient carried by the party and the party stash, with carry limits. Click or drag ingredients into the pot to see the flavor dice and flavor profile build up. Name the dish and pick who's eating.
 2. **Cook:** roll the pot. Matching dice move to the plate as sets, and when nothing matches you choose a die (or a familiarity token) to discard. **Cook it all** plays out the rest.
@@ -63,7 +69,7 @@ Every dish the party cooks is recorded in the cookbook. **Cook again** refills t
 
 Open it from the **Beast Feast** section of the Daggerheart sidebar menu.
 
-- **Beast:** pick an adversary. Its max HP sets how many ingredients it yields, and its tier steers the flavors. Hotpot's own adversaries yield their listed ingredients.
+- **Beast:** pick an adversary. Its max HP sets how many ingredients it yields, and its tier steers the flavors. Potluck's own adversaries yield their listed ingredients.
 - **Bloom:** roll the Hope Die on the Gathering Blooms table.
 - **Custom:** start from scratch.
 - **Editing:** every result can be edited (flavors, name, property, image) and saved to a **larder**, which is a world compendium or an Items folder.
@@ -88,8 +94,8 @@ While the setting is on (the default):
 
 | | | |
 |---|---|---|
-| ![Make a Feast on the party sheet](docs/img/party-sheet.webp) | ![The Hotpot compendiums with the Beast Feast cover](docs/img/compendiums.webp) | ![The Supersize Hydra adversary sheet](docs/img/adversary-sheet.webp) |
-| **Make a Feast** sits on the party sheet. | The Hotpot compendiums, with the Beast Feast cover. | One of the 60 adversaries: the Supersize Hydra. |
+| ![Make a Feast on the party sheet](docs/img/party-sheet.webp) | ![The Potluck compendiums with the Beast Feast cover](docs/img/compendiums.webp) | ![The Supersize Hydra adversary sheet](docs/img/adversary-sheet.webp) |
+| **Make a Feast** sits on the party sheet. | The Potluck compendiums, with the Beast Feast cover. | One of the 60 adversaries: the Supersize Hydra. |
 
 ## Settings
 
@@ -113,7 +119,7 @@ Disabling the module puts all of these options back to their defaults. The party
 
 ## License
 
-The Hotpot module (its code, templates, styles and original content) is released under the [MIT License](LICENSE). © 2026 emberite.
+The Potluck module (its code, templates, styles and original content) is released under the [MIT License](LICENSE). © 2026 emberite.
 
 The MIT License doesn't cover Daggerheart material. Rules content used here falls under the notice below. The [Daggerheart Core Rulebook](https://www.foundryvtt.store/products/daggerheart-core) module's items, tables, art and map are loaded from that module at runtime and are not included in this repository.
 

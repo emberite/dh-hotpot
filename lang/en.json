@@ -1,9 +1,9 @@
 {
-  "DHHOTPOT": {
-    "Title": "The Hotpot",
+  "DHPOTLUCK": {
+    "Title": "The Potluck",
     "MakeAFeast": "Make a Feast",
     "DefaultName": "Mystery Stew",
-    "ChatSpeaker": "The Hotpot",
+    "ChatSpeaker": "The Potluck",
     "Tabs": {
       "kitchen": "Kitchen",
       "cookbook": "Cookbook"
@@ -275,7 +275,7 @@
     },
     "Downtime": {
       "Name": "Make a Feast",
-      "Description": "Gather the party's ingredients and cook a meal together. When you take downtime, the Hotpot kitchen opens so you can start the feast."
+      "Description": "Gather the party's ingredients and cook a meal together. When you take downtime, the Potluck kitchen opens so you can start the feast."
     }
   }
 }

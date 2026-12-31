@@ -15,7 +15,7 @@ const guard = fn =>
         return fn.call(this, event, target);
     };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const L = (key, data) => (data ? game.i18n.format(`DHHOTPOT.${key}`, data) : game.i18n.localize(`DHHOTPOT.${key}`));
+const L = (key, data) => (data ? game.i18n.format(`DHPOTLUCK.${key}`, data) : game.i18n.localize(`DHPOTLUCK.${key}`));
 
 /** Display art for the rulebook ingredients, which ship with the generic chest icon. Never written to the item. */
 const ART = {
@@ -91,33 +91,33 @@ function featureNames(item) {
     return { keys: detectFeatures(html), text: div.textContent.trim() };
 }
 
-export class HotpotKitchen extends HandlebarsApplicationMixin(ApplicationV2) {
+export class PotluckKitchen extends HandlebarsApplicationMixin(ApplicationV2) {
     static DEFAULT_OPTIONS = {
-        id: 'dh-hotpot-kitchen',
-        classes: ['dh-hotpot'],
+        id: 'dh-potluck-kitchen',
+        classes: ['dh-potluck'],
         tag: 'div',
-        window: { title: 'DHHOTPOT.Title', icon: 'fa-solid fa-fire-burner', resizable: true },
+        window: { title: 'DHPOTLUCK.Title', icon: 'fa-solid fa-fire-burner', resizable: true },
         position: { width: 1180, height: 800 },
         actions: {
-            switchTab: HotpotKitchen.#onTab,
-            addToPot: guard(HotpotKitchen.#onAddToPot),
-            removeFromPot: guard(HotpotKitchen.#onRemoveFromPot),
-            emptyPot: guard(HotpotKitchen.#onEmptyPot),
-            toggleDiner: guard(HotpotKitchen.#onToggleDiner),
-            gather: guard(HotpotKitchen.#onGather),
-            startCooking: guard(HotpotKitchen.#onStartCooking),
-            roll: guard(HotpotKitchen.#onRoll),
-            discard: guard(HotpotKitchen.#onDiscard),
-            autoCook: guard(HotpotKitchen.#onAutoCook),
-            toServing: guard(HotpotKitchen.#onToServing),
-            alloc: HotpotKitchen.#onAlloc,
-            autoAlloc: HotpotKitchen.#onAutoAlloc,
-            serve: guard(HotpotKitchen.#onServe),
-            reset: guard(HotpotKitchen.#onReset),
-            leaveWatch: HotpotKitchen.#onLeaveWatch,
-            openSheet: HotpotKitchen.#onOpenSheet,
-            cookAgain: guard(HotpotKitchen.#onCookAgain),
-            deleteRecipe: guard(HotpotKitchen.#onDeleteRecipe)
+            switchTab: PotluckKitchen.#onTab,
+            addToPot: guard(PotluckKitchen.#onAddToPot),
+            removeFromPot: guard(PotluckKitchen.#onRemoveFromPot),
+            emptyPot: guard(PotluckKitchen.#onEmptyPot),
+            toggleDiner: guard(PotluckKitchen.#onToggleDiner),
+            gather: guard(PotluckKitchen.#onGather),
+            startCooking: guard(PotluckKitchen.#onStartCooking),
+            roll: guard(PotluckKitchen.#onRoll),
+            discard: guard(PotluckKitchen.#onDiscard),
+            autoCook: guard(PotluckKitchen.#onAutoCook),
+            toServing: guard(PotluckKitchen.#onToServing),
+            alloc: PotluckKitchen.#onAlloc,
+            autoAlloc: PotluckKitchen.#onAutoAlloc,
+            serve: guard(PotluckKitchen.#onServe),
+            reset: guard(PotluckKitchen.#onReset),
+            leaveWatch: PotluckKitchen.#onLeaveWatch,
+            openSheet: PotluckKitchen.#onOpenSheet,
+            cookAgain: guard(PotluckKitchen.#onCookAgain),
+            deleteRecipe: guard(PotluckKitchen.#onDeleteRecipe)
         }
     };
 
@@ -808,7 +808,7 @@ export class HotpotKitchen extends HandlebarsApplicationMixin(ApplicationV2) {
         const lines = consumed.map(e => `<li><img src="${e.img}"> ${e.name} <em>(${e.owner})</em></li>`).join('');
         const ok = await foundry.applications.api.DialogV2.confirm({
             window: { title: L('Confirm.Title'), icon: 'fa-solid fa-fire-burner' },
-            content: `<div class="dh-hotpot-confirm"><p>${L('Confirm.Body')}</p>${lines ? `<ul>${lines}</ul>` : `<p><em>${L('Confirm.Nothing')}</em></p>`}</div>`
+            content: `<div class="dh-potluck-confirm"><p>${L('Confirm.Body')}</p>${lines ? `<ul>${lines}</ul>` : `<p><em>${L('Confirm.Nothing')}</em></p>`}</div>`
         });
         if (!ok) return;
 

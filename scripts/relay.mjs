@@ -124,13 +124,13 @@ export function registerRelay() {
  */
 export async function run(op, data, canDirect = false) {
     if (canDirect || game.user.isGM) return OPS[op](data);
-    if (!game.users.activeGM) throw new Error(game.i18n.localize('DHHOTPOT.Errors.NoGM'));
+    if (!game.users.activeGM) throw new Error(game.i18n.localize('DHPOTLUCK.Errors.NoGM'));
     const id = foundry.utils.randomID();
     return new Promise((resolve, reject) => {
         pending.set(id, { resolve, reject });
         game.socket.emit(CHANNEL, { type: 'request', id, op, data, from: game.user.id });
         setTimeout(() => {
-            if (pending.delete(id)) reject(new Error(game.i18n.localize('DHHOTPOT.Errors.Timeout')));
+            if (pending.delete(id)) reject(new Error(game.i18n.localize('DHPOTLUCK.Errors.Timeout')));
         }, 15000);
     });
 }

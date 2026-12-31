@@ -3,7 +3,7 @@
  * and writes them to the module's "Beast Feast Adversaries" compendium.
  *
  * Run inside a Foundry world (GM) with the Daggerheart system and this module active:
- *   const { buildAdversaries } = await import('/modules/dh-hotpot/tools/build-adversaries.mjs');
+ *   const { buildAdversaries } = await import('/modules/dh-potluck/tools/build-adversaries.mjs');
  *   await buildAdversaries();
  *
  * Standard features (Relentless, Minion, Group Attack, Momentum, Terrifying, Slow, Flying) are cloned from the
@@ -11,7 +11,7 @@
  */
 import { ADVERSARIES } from '../data/adversaries.mjs';
 
-const PACK = 'dh-hotpot.beast-feast-adversaries';
+const PACK = 'dh-potluck.beast-feast-adversaries';
 const SYSTEM_PACK = 'daggerheart.adversaries';
 const STD = {
     relentless: ['Acid Burrower', 'Relentless'],
@@ -205,7 +205,7 @@ function actorData(def, std) {
             notes: harvestHTML(def.harvest),
             experiences,
             resistance,
-            attribution: { source: 'Hotpot: Beast Feast Cooking', page: null, artist: '' }
+            attribution: { source: 'Potluck: Beast Feast Cooking', page: null, artist: '' }
         },
         prototypeToken: {
             name: def.name,
@@ -217,7 +217,7 @@ function actorData(def, std) {
             actorLink: false
         },
         items,
-        flags: { 'dh-hotpot': { harvest: def.harvest } },
+        flags: { 'dh-potluck': { harvest: def.harvest } },
         _attack: atk
     };
 }

@@ -1,12 +1,12 @@
 name: Bug report
-description: Something in Hotpot doesn't work as it should.
+description: Something in Potluck doesn't work as it should.
 title: "[Bug] "
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this! Please [search the open issues](https://github.com/emberite/dh-hotpot/issues) first: if it's already there, add a comment or a 👍 instead.
+        Thanks for taking the time to report this! Please [search the open issues](https://github.com/emberite/dh-potluck/issues) first: if it's already there, add a comment or a 👍 instead.
   - type: textarea
     id: what-happened
     attributes:
@@ -34,7 +34,7 @@ body:
   - type: input
     id: module-version
     attributes:
-      label: Hotpot version
+      label: Potluck version
       description: Shown under Manage Modules.
       placeholder: e.g. 1.2.3
     validations:
@@ -63,7 +63,7 @@ body:
     id: other-modules
     attributes:
       label: Other active modules
-      description: Does the problem still happen with only Hotpot and its requirements enabled? (Foundry's **Find the Culprit** under Manage Modules helps with this.)
+      description: Does the problem still happen with only Potluck and its requirements enabled? (Foundry's **Find the Culprit** under Manage Modules helps with this.)
   - type: textarea
     id: console
     attributes:

@@ -10,7 +10,7 @@ const MEAL_ART = [
     'frame-259-beastfeast-meal-monsterskewers.webp',
     'frame-259-beastfeast-meal-tushtoothonthornwoodwbloodfruit.webp'
 ];
-const L = (key, data) => (data ? game.i18n.format(`DHHOTPOT.${key}`, data) : game.i18n.localize(`DHHOTPOT.${key}`));
+const L = (key, data) => (data ? game.i18n.format(`DHPOTLUCK.${key}`, data) : game.i18n.localize(`DHPOTLUCK.${key}`));
 
 /** Same painting the kitchen's "Bon appétit" screen shows for this meal. */
 export function mealArt(rating = 0) {
@@ -50,10 +50,10 @@ export async function postMealCard(served) {
     });
 }
 
-/** Give the whole chat message (not just its content) the Hotpot look. */
+/** Give the whole chat message (not just its content) the Potluck look. */
 export function registerChatStyling() {
     Hooks.on('renderChatMessageHTML', (message, html) => {
         if (!message.getFlag(MODULE_ID, 'meal') && !message.getFlag(MODULE_ID, 'recipe')) return;
-        html.classList.add('dh-hotpot-message');
+        html.classList.add('dh-potluck-message');
     });
 }

@@ -1,6 +1,6 @@
 {
-  "id": "dh-hotpot",
-  "title": "Hotpot: Beast Feast Cooking",
+  "id": "dh-potluck",
+  "title": "Potluck: Beast Feast Cooking",
   "description": "A visual kitchen for the Beast Feast campaign frame. Throw ingredients into the pot, roll flavor dice, collect matches and serve the Meal Rating to your party. Uses the ingredient items from the Daggerheart Core Rulebook module.",
   "version": "0.7.0",
   "compatibility": {
@@ -14,10 +14,10 @@
       "url": "https://github.com/emberite"
     }
   ],
-  "url": "https://github.com/emberite/dh-hotpot",
-  "manifest": "https://github.com/emberite/dh-hotpot/releases/latest/download/module.json",
-  "download": "https://github.com/emberite/dh-hotpot/releases/download/v0.7.0/module.zip",
-  "bugs": "https://github.com/emberite/dh-hotpot/issues",
+  "url": "https://github.com/emberite/dh-potluck",
+  "manifest": "https://github.com/emberite/dh-potluck/releases/latest/download/module.json",
+  "download": "https://github.com/emberite/dh-potluck/releases/download/v0.7.0/module.zip",
+  "bugs": "https://github.com/emberite/dh-potluck/issues",
   "readme": "README.md",
   "license": "LICENSE",
   "relationships": {
@@ -43,6 +43,11 @@
       }
     ],
     "conflicts": [
+      {
+        "id": "dh-hotpot",
+        "type": "module",
+        "reason": "Hotpot is this module's old name. Disable it: Potluck copies its data."
+      },
       {
         "id": "dh-5banners",
         "type": "module"
@@ -108,7 +113,7 @@
   ],
   "packFolders": [
     {
-      "name": "Hotpot",
+      "name": "Potluck",
       "sorting": "m",
       "color": "#a8521a",
       "packs": [

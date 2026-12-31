@@ -5,7 +5,7 @@
  */
 import { FLAVORS, FLAVOR_KEYS, MODULE_ID, dieSVG, flavorLabel } from './flavors.mjs';
 import { BLOOM_PREFIX, bloomFlavor, bumpFlavor, flavorCount, iconFor, ingredientsForHP, randomProfile } from './generator-rules.mjs';
-import { getLarder, giveIngredient, isIngredient, listLarder, saveToLarder, storageMode } from './larder.mjs';
+import { getLarder, giveIngredient, isIngredient, larderPack, listLarder, saveToLarder, storageMode } from './larder.mjs';
 import { CORE_ART, hasCoreArt, resolveTheme } from './kitchen.mjs';
 
 /** Core Rulebook ingredient paintings, used for matching parts when the module is active. */
@@ -27,7 +27,7 @@ function artFor(part, flavors) {
 }
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
-const L = (key, data) => (data ? game.i18n.format(`DHHOTPOT.${key}`, data) : game.i18n.localize(`DHHOTPOT.${key}`));
+const L = (key, data) => (data ? game.i18n.format(`DHPOTLUCK.${key}`, data) : game.i18n.localize(`DHPOTLUCK.${key}`));
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
 /** Rulebook generator tables (read from the Core Rulebook module at runtime). */
@@ -65,9 +65,9 @@ function diceSummary(profile) {
 
 export class IngredientForge extends HandlebarsApplicationMixin(ApplicationV2) {
     static DEFAULT_OPTIONS = {
-        id: 'dh-hotpot-forge',
-        classes: ['dh-hotpot', 'dh-hotpot-forge'],
-        window: { title: 'DHHOTPOT.Forge.Title', icon: 'fa-solid fa-drumstick-bite', resizable: true },
+        id: 'dh-potluck-forge',
+        classes: ['dh-potluck', 'dh-potluck-forge'],
+        window: { title: 'DHPOTLUCK.Forge.Title', icon: 'fa-solid fa-drumstick-bite', resizable: true },
         position: { width: 1100, height: 780 },
         actions: {
             mode: IngredientForge.#onMode,
@@ -286,7 +286,7 @@ export class IngredientForge extends HandlebarsApplicationMixin(ApplicationV2) {
         super._onFirstRender(context, options);
         const rerender = doc => {
             const parent = doc.parent;
-            if (doc.pack === `world.hotpot-larder` || doc.folder?.getFlag?.(MODULE_ID, 'larder') || (parent && this.recipients.includes(parent))) {
+            if ((doc.pack && doc.pack === larderPack()?.collection) || doc.folder?.getFlag?.(MODULE_ID, 'larder') || (parent && this.recipients.includes(parent))) {
                 this.render();
             }
         };

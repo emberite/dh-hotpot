@@ -108,7 +108,7 @@ function patchItemBrowser(ItemBrowser) {
             filters.push({
                 key: FRAME_KEY,
                 name: 'campaignFrame',
-                label: 'DHHOTPOT.Gear.FilterLabel',
+                label: 'DHPOTLUCK.Gear.FilterLabel',
                 choices: frames.map((s, index) => ({ value: s, label: s, index })),
                 value
             });

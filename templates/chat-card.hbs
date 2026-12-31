@@ -1,12 +1,12 @@
-<div class="dh-hotpot-card">
+<div class="dh-potluck-card">
   <header class="hp-cc-banner{{#if art}} has-art{{/if}}"{{#if art}} style="--hp-cc-art: url('{{art}}')"{{/if}}>
     <div class="hp-cc-titles">
-      <span class="hp-cc-kicker"><i class="fa-solid fa-bowl-food"></i> {{localize "DHHOTPOT.Chat.Served"}}</span>
+      <span class="hp-cc-kicker"><i class="fa-solid fa-bowl-food"></i> {{localize "DHPOTLUCK.Chat.Served"}}</span>
       <h3>{{name}}</h3>
       {{#if description}}<p class="hp-cc-desc">{{description}}</p>{{/if}}
     </div>
-    <div class="hp-cc-rating" data-tooltip="{{localize "DHHOTPOT.Cook.Rating"}}">
-      <b>{{rating}}</b><small>{{localize "DHHOTPOT.Chat.Rating"}}</small>
+    <div class="hp-cc-rating" data-tooltip="{{localize "DHPOTLUCK.Cook.Rating"}}">
+      <b>{{rating}}</b><small>{{localize "DHPOTLUCK.Chat.Rating"}}</small>
     </div>
   </header>
 
@@ -24,16 +24,16 @@
     {{#if sets.length}}
     <div class="hp-cc-sets">
       {{#each sets}}<span class="hp-cc-set">{{value}}</span>{{/each}}
-      {{#if lastDrop}}<span class="hp-cc-set ld" data-tooltip="{{localize "DHHOTPOT.Cook.LastDrop"}}">+{{lastDrop}}</span>{{/if}}
+      {{#if lastDrop}}<span class="hp-cc-set ld" data-tooltip="{{localize "DHPOTLUCK.Cook.LastDrop"}}">+{{lastDrop}}</span>{{/if}}
       <span class="hp-cc-eq">= {{rating}}</span>
     </div>
     {{/if}}
 
-    {{#if familiarName}}<p class="hp-cc-note"><i class="fa-solid fa-book-bookmark"></i> {{localize "DHHOTPOT.Recipe.Familiar" name=familiarName}}</p>{{/if}}
-    {{#if noStress}}<p class="hp-cc-note spicy"><i class="fa-solid fa-pepper-hot"></i> {{localize "DHHOTPOT.Serve.Spicy"}}</p>{{/if}}
-    {{#if fullClear}}<p class="hp-cc-note good"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "DHHOTPOT.Serve.Risky"}}</p>{{/if}}
-    {{#if deathMove}}<p class="hp-cc-note bad"><i class="fa-solid fa-skull"></i> {{localize "DHHOTPOT.Serve.Death"}}</p>{{/if}}
-    {{#if builtForSpeed}}<p class="hp-cc-note"><i class="fa-solid fa-person-running"></i> {{localize "DHHOTPOT.Serve.Speed"}}</p>{{/if}}
+    {{#if familiarName}}<p class="hp-cc-note"><i class="fa-solid fa-book-bookmark"></i> {{localize "DHPOTLUCK.Recipe.Familiar" name=familiarName}}</p>{{/if}}
+    {{#if noStress}}<p class="hp-cc-note spicy"><i class="fa-solid fa-pepper-hot"></i> {{localize "DHPOTLUCK.Serve.Spicy"}}</p>{{/if}}
+    {{#if fullClear}}<p class="hp-cc-note good"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "DHPOTLUCK.Serve.Risky"}}</p>{{/if}}
+    {{#if deathMove}}<p class="hp-cc-note bad"><i class="fa-solid fa-skull"></i> {{localize "DHPOTLUCK.Serve.Death"}}</p>{{/if}}
+    {{#if builtForSpeed}}<p class="hp-cc-note"><i class="fa-solid fa-person-running"></i> {{localize "DHPOTLUCK.Serve.Speed"}}</p>{{/if}}
 
     {{#if diners.length}}
     <ul class="hp-cc-diners">
@@ -42,10 +42,10 @@
         <img src="{{img}}" alt="">
         <span class="hp-cc-name">{{name}}</span>
         <span class="hp-cc-tags">
-          {{#if @root.fullClear}}<em class="hope"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "DHHOTPOT.Done.FullClear"}}</em>{{else}}
-          {{#if hp}}<em class="hp" data-tooltip="{{localize "DHHOTPOT.Res.hp"}}"><i class="fa-solid fa-heart"></i> −{{hp}}</em>{{/if}}
-          {{#if stress}}<em class="stress" data-tooltip="{{localize "DHHOTPOT.Res.stress"}}"><i class="fa-solid fa-bolt"></i> −{{stress}}</em>{{/if}}
-          {{#if hope}}<em class="hope" data-tooltip="{{localize "DHHOTPOT.Res.hope"}}"><i class="fa-solid fa-sun"></i> +{{hope}}</em>{{/if}}
+          {{#if @root.fullClear}}<em class="hope"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "DHPOTLUCK.Done.FullClear"}}</em>{{else}}
+          {{#if hp}}<em class="hp" data-tooltip="{{localize "DHPOTLUCK.Res.hp"}}"><i class="fa-solid fa-heart"></i> −{{hp}}</em>{{/if}}
+          {{#if stress}}<em class="stress" data-tooltip="{{localize "DHPOTLUCK.Res.stress"}}"><i class="fa-solid fa-bolt"></i> −{{stress}}</em>{{/if}}
+          {{#if hope}}<em class="hope" data-tooltip="{{localize "DHPOTLUCK.Res.hope"}}"><i class="fa-solid fa-sun"></i> +{{hope}}</em>{{/if}}
           {{/if}}
         </span>
       </li>
@@ -55,6 +55,6 @@
   </div>
 
   <footer class="hp-cc-foot">
-    <i class="fa-solid fa-book-open"></i> {{localize "DHHOTPOT.Chat.Recorded"}}{{#if cook}} · {{localize "DHHOTPOT.Chat.CookedBy" name=cook}}{{/if}}
+    <i class="fa-solid fa-book-open"></i> {{localize "DHPOTLUCK.Chat.Recorded"}}{{#if cook}} · {{localize "DHPOTLUCK.Chat.CookedBy" name=cook}}{{/if}}
   </footer>
 </div>

@@ -1,12 +1,12 @@
 name: Feature request
-description: Suggest an idea or improvement for Hotpot.
+description: Suggest an idea or improvement for Potluck.
 title: "[Feature] "
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the idea! Please [search the open issues](https://github.com/emberite/dh-hotpot/issues) first: if someone already suggested it, add a comment or a 👍 there.
+        Thanks for the idea! Please [search the open issues](https://github.com/emberite/dh-potluck/issues) first: if someone already suggested it, add a comment or a 👍 there.
   - type: textarea
     id: goal
     attributes:

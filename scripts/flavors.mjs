@@ -2,7 +2,7 @@
  * Flavor definitions for the Beast Feast campaign frame (Core Rulebook p. 279).
  * Each flavor maps to one die size; a flavor's strength (1–3) is how many of those dice it adds.
  */
-export const MODULE_ID = 'dh-hotpot';
+export const MODULE_ID = 'dh-potluck';
 
 export const FLAVORS = {
     sweet: { faces: 4, color: '#f08fb6', ink: '#3b1022', icon: 'fa-solid fa-candy-cane' },
@@ -19,7 +19,7 @@ export const FLAVOR_KEYS = Object.keys(FLAVORS);
 export function flavorLabel(key) {
     const core = `DAGGERHEARTCORE.ItemCategories.ingredient.Flavor.${key}`;
     if (globalThis.game?.i18n?.has(core)) return game.i18n.localize(core);
-    const own = `DHHOTPOT.Flavor.${key}`;
+    const own = `DHPOTLUCK.Flavor.${key}`;
     if (globalThis.game?.i18n?.has(own)) return game.i18n.localize(own);
     return key.charAt(0).toUpperCase() + key.slice(1);
 }

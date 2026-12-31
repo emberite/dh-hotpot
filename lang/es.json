@@ -1,9 +1,9 @@
 {
-  "DHHOTPOT": {
-    "Title": "El Hotpot",
+  "DHPOTLUCK": {
+    "Title": "Potluck",
     "MakeAFeast": "Preparar un festín",
     "DefaultName": "Guiso misterioso",
-    "ChatSpeaker": "El Hotpot",
+    "ChatSpeaker": "Potluck",
     "Tabs": {
       "kitchen": "Cocina",
       "cookbook": "Recetario"
@@ -275,7 +275,7 @@
     },
     "Downtime": {
       "Name": "Preparar un festín",
-      "Description": "Reúnan los ingredientes del grupo y cocinen juntos una comida. Al iniciar el descanso, se abre la cocina de Hotpot para empezar el festín."
+      "Description": "Reúnan los ingredientes del grupo y cocinen juntos una comida. Al iniciar el descanso, se abre la cocina de Potluck para empezar el festín."
     }
   }
 }

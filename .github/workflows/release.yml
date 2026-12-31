@@ -2,7 +2,7 @@ name: Release
 
 # Publish a GitHub release with a tag like "v0.4.0". This workflow stamps that version into
 # module.json, zips the module and attaches module.json + module.zip to the release, so
-#   manifest: https://github.com/emberite/dh-hotpot/releases/latest/download/module.json
+#   manifest: https://github.com/emberite/dh-potluck/releases/latest/download/module.json
 # always points at the newest version.
 
 on:

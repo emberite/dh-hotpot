@@ -1,12 +1,13 @@
 import { MODULE_ID } from './flavors.mjs';
-import { HotpotKitchen, THEMES } from './kitchen.mjs';
+import { PotluckKitchen, THEMES } from './kitchen.mjs';
 import { IngredientForge } from './generator.mjs';
 import { CookSession, buildDice, profileKey, profileOf } from './cooking.mjs';
 import { listen, registerRelay } from './relay.mjs';
 import { registerFrameGear } from './frame-gear.mjs';
 import { registerChatStyling } from './chat.mjs';
-import { liftHotpotFolder, placeLarder } from './larder.mjs';
-import { REST_COOKING, applyRestMode, migrateRestSetting, registerDowntime } from './downtime.mjs';
+import { placeLarder } from './larder.mjs';
+import { REST_COOKING, applyRestMode, registerDowntime } from './downtime.mjs';
+import { migrateFromHotpot, registerMigration } from './migrate.mjs';
 
 let kitchen = null;
 let forge = null;
@@ -21,7 +22,7 @@ export function openForge() {
 
 /** Open (or focus) the kitchen. */
 export function openKitchen() {
-    kitchen ??= new HotpotKitchen();
+    kitchen ??= new PotluckKitchen();
     kitchen.render({ force: true });
     return kitchen;
 }
@@ -35,7 +36,7 @@ function loadStyles() {
     const version = game.modules.get(MODULE_ID)?.version ?? Date.now();
     const style = document.createElement('style');
     style.id = `${MODULE_ID}-styles`;
-    style.textContent = `@import url("modules/${MODULE_ID}/styles/hotpot.css?v=${encodeURIComponent(version)}") layer(modules);`;
+    style.textContent = `@import url("modules/${MODULE_ID}/styles/potluck.css?v=${encodeURIComponent(version)}") layer(modules);`;
     document.head.append(style);
 }
 
@@ -48,51 +49,53 @@ Hooks.once('init', () => {
         default: {}
     });
     game.settings.register(MODULE_ID, 'diceSoNice', {
-        name: 'DHHOTPOT.Settings.DiceSoNice.Name',
-        hint: 'DHHOTPOT.Settings.DiceSoNice.Hint',
+        name: 'DHPOTLUCK.Settings.DiceSoNice.Name',
+        hint: 'DHPOTLUCK.Settings.DiceSoNice.Hint',
         scope: 'client',
         config: true,
         type: Boolean,
         default: true
     });
     game.settings.register(MODULE_ID, 'beastFeastGear', {
-        name: 'DHHOTPOT.Settings.BeastFeastGear.Name',
-        hint: 'DHHOTPOT.Settings.BeastFeastGear.Hint',
+        name: 'DHPOTLUCK.Settings.BeastFeastGear.Name',
+        hint: 'DHPOTLUCK.Settings.BeastFeastGear.Hint',
         scope: 'world',
         config: true,
         type: Boolean,
         default: true
     });
     game.settings.register(MODULE_ID, 'restCooking', {
-        name: 'DHHOTPOT.Settings.RestCooking.Name',
-        hint: 'DHHOTPOT.Settings.RestCooking.Hint',
+        name: 'DHPOTLUCK.Settings.RestCooking.Name',
+        hint: 'DHPOTLUCK.Settings.RestCooking.Hint',
         scope: 'world',
         config: true,
         type: String,
         default: 'off',
-        choices: Object.fromEntries(REST_COOKING.map(k => [k, `DHHOTPOT.Settings.RestCooking.${k}`])),
+        choices: Object.fromEntries(REST_COOKING.map(k => [k, `DHPOTLUCK.Settings.RestCooking.${k}`])),
         onChange: value => applyRestMode(value)
     });
     game.settings.register(MODULE_ID, 'larderStorage', {
-        name: 'DHHOTPOT.Settings.LarderStorage.Name',
-        hint: 'DHHOTPOT.Settings.LarderStorage.Hint',
+        name: 'DHPOTLUCK.Settings.LarderStorage.Name',
+        hint: 'DHPOTLUCK.Settings.LarderStorage.Hint',
         scope: 'world',
         config: true,
         type: String,
         default: 'compendium',
-        choices: { compendium: 'DHHOTPOT.Settings.LarderStorage.compendium', folder: 'DHHOTPOT.Settings.LarderStorage.folder' },
+        choices: { compendium: 'DHPOTLUCK.Settings.LarderStorage.compendium', folder: 'DHPOTLUCK.Settings.LarderStorage.folder' },
         onChange: () => forge?.rendered && forge.render()
     });
     game.settings.register(MODULE_ID, 'theme', {
-        name: 'DHHOTPOT.Settings.Theme.Name',
-        hint: 'DHHOTPOT.Settings.Theme.Hint',
+        name: 'DHPOTLUCK.Settings.Theme.Name',
+        hint: 'DHPOTLUCK.Settings.Theme.Hint',
         scope: 'client',
         config: true,
         type: String,
         default: 'auto',
-        choices: Object.fromEntries([['auto', 'DHHOTPOT.Settings.Theme.Auto'], ...THEMES.map(t => [t, `DHHOTPOT.Theme.${t}`])]),
+        choices: Object.fromEntries([['auto', 'DHPOTLUCK.Settings.Theme.Auto'], ...THEMES.map(t => [t, `DHPOTLUCK.Theme.${t}`])]),
         onChange: () => kitchen?.rendered && kitchen.render()
     });
+
+    registerMigration();
 
     game.modules.get(MODULE_ID).api = { open: openKitchen, openForge, resetSettings, CookSession, buildDice, profileOf, profileKey };
 });
@@ -104,11 +107,10 @@ registerChatStyling();
 Hooks.once('ready', () => {
     registerDowntime(openKitchen);
     applyRestMode();
-    migrateRestSetting().catch(err => console.warn(`${MODULE_ID} | could not migrate the rest setting`, err));
 });
 
 /**
- * When the module is disabled, put every Hotpot option back to its default, so re-enabling starts fresh.
+ * When the module is disabled, put every Potluck option back to its default, so re-enabling starts fresh.
  * Foundry saves the new module list before reloading, while this code is still loaded on every client:
  * the GM resets world options and each client resets its own. Data (the party cookbooks) is kept.
  */
@@ -128,14 +130,15 @@ export async function resetSettings() {
 
 Hooks.once('ready', () => {
     registerRelay();
-    liftHotpotFolder()
+    migrateFromHotpot()
+        .catch(err => console.error(`${MODULE_ID} | could not copy the data from Hotpot`, err))
         .then(() => placeLarder())
-        .catch(err => console.warn('dh-hotpot | could not file the compendiums', err));
+        .catch(err => console.warn(`${MODULE_ID} | could not file the compendiums`, err));
 
     // A cook's kitchen is live: follow along.
     listen('kitchen:state', ({ snap, summon }, from) => {
         if (kitchen?.live) return; // we're cooking our own feast
-        kitchen ??= new HotpotKitchen();
+        kitchen ??= new PotluckKitchen();
         const following = kitchen.watching?.id === from;
         // Routine updates only reach people already following, or who opened the kitchen and asked to join.
         if (!summon && !following && !(kitchen.rendered && !kitchen.watching && kitchen.ignoreCook !== from)) return;
@@ -152,11 +155,11 @@ Hooks.once('ready', () => {
 Hooks.on('renderPartySheet', (app, html) => {
     const root = html instanceof HTMLElement ? html : html[0];
     const row = root?.querySelector('.tab.partyMembers .actions-section');
-    if (!row || row.querySelector('.dh-hotpot-open')) return;
+    if (!row || row.querySelector('.dh-potluck-open')) return;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'dh-hotpot-open';
-    btn.innerHTML = `<i class="fa-solid fa-fire-burner"></i><span>${game.i18n.localize('DHHOTPOT.MakeAFeast')}</span>`;
+    btn.className = 'dh-potluck-open';
+    btn.innerHTML = `<i class="fa-solid fa-fire-burner"></i><span>${game.i18n.localize('DHPOTLUCK.MakeAFeast')}</span>`;
     btn.addEventListener('click', ev => {
         ev.preventDefault();
         openKitchen();
@@ -168,21 +171,21 @@ Hooks.on('renderPartySheet', (app, html) => {
 Hooks.on('renderDaggerheartMenu', (app, html) => {
     if (!game.user.isGM) return;
     const root = html instanceof HTMLElement ? html : html[0];
-    if (!root || root.querySelector('.dh-hotpot-menu')) return;
+    if (!root || root.querySelector('.dh-potluck-menu')) return;
     const anchor = root.querySelectorAll('fieldset');
     const last = anchor[anchor.length - 1];
     const fieldset = document.createElement('fieldset');
-    fieldset.className = 'dh-hotpot-menu';
+    fieldset.className = 'dh-potluck-menu';
     fieldset.innerHTML = `
-        <legend>${game.i18n.localize('DHHOTPOT.Menu.Legend')}</legend>
+        <legend>${game.i18n.localize('DHPOTLUCK.Menu.Legend')}</legend>
         <div class="menu-options-container">
             <div class="menu-options-inner-container">
-                <button type="button" data-hotpot="forge"><i class="fa-solid fa-drumstick-bite"></i> ${game.i18n.localize('DHHOTPOT.Menu.Forge')}</button>
-                <button type="button" data-hotpot="kitchen"><i class="fa-solid fa-fire-burner"></i> ${game.i18n.localize('DHHOTPOT.Menu.Kitchen')}</button>
+                <button type="button" data-potluck="forge"><i class="fa-solid fa-drumstick-bite"></i> ${game.i18n.localize('DHPOTLUCK.Menu.Forge')}</button>
+                <button type="button" data-potluck="kitchen"><i class="fa-solid fa-fire-burner"></i> ${game.i18n.localize('DHPOTLUCK.Menu.Kitchen')}</button>
             </div>
         </div>`;
-    fieldset.querySelector('[data-hotpot="forge"]').addEventListener('click', () => openForge());
-    fieldset.querySelector('[data-hotpot="kitchen"]').addEventListener('click', () => openKitchen());
+    fieldset.querySelector('[data-potluck="forge"]').addEventListener('click', () => openForge());
+    fieldset.querySelector('[data-potluck="kitchen"]').addEventListener('click', () => openKitchen());
     if (last) last.after(fieldset);
     else root.append(fieldset);
 });
